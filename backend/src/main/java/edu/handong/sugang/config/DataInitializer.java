@@ -6,7 +6,6 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
-// 테이블이 비어 있을 때만 시연용 seed 데이터를 넣는다
 @Component
 public class DataInitializer implements CommandLineRunner {
 

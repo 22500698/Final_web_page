@@ -4,7 +4,6 @@ import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
 
-// 수강신청 (학생 N : M 분반을 풀어낸 엔티티)
 @Entity
 @Table(uniqueConstraints = @UniqueConstraint(columnNames = {"student_id", "lecture_id"}))
 public class Registration {

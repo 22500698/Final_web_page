@@ -6,7 +6,6 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.*;
 
-// 로그인(Security)은 14주차에 붙인다. 그 전까지는 X-User-Role, X-User-Id 헤더로 사용자를 구분한다.
 @Tag(name = "사용자")
 @RestController
 @RequestMapping("/api/user")

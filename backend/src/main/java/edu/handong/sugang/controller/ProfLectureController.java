@@ -11,7 +11,6 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-// 핵심 엔티티(분반) 전체 CRUD
 @Tag(name = "분반 관리 (교수)")
 @RestController
 @RequestMapping("/api/prof")

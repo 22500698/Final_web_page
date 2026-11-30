@@ -32,7 +32,6 @@ public class RegisterService {
         this.userService = userService;
     }
 
-    // 수강신청: 검사 5가지를 통과하면 신청 저장 + 현재 인원 +1을 한 트랜잭션으로 처리
     @Transactional
     public RegisterDto register(Long studentId, Long lectureId) {
         Student student = userService.getStudent(studentId);

@@ -21,7 +21,6 @@ public class LectureService {
         this.lectureRepository = lectureRepository;
     }
 
-    // 검색어(과목명·교수명)는 Query Method로 찾고, 학과·요일은 결과에서 한 번 더 거른다
     public List<LectureDto> search(String keyword, String major, Day day) {
         String k = keyword == null ? "" : keyword.trim();
         List<Lecture> lectures = k.isEmpty()

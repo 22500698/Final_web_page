@@ -18,7 +18,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-// 교수의 분반 CRUD
 @Service
 @Transactional(readOnly = true)
 public class ProfLectureService {

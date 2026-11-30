@@ -5,7 +5,6 @@ import jakarta.persistence.*;
 import java.util.ArrayList;
 import java.util.List;
 
-// 분반
 @Entity
 @Table(uniqueConstraints = @UniqueConstraint(columnNames = {"subject_id", "class_num"}))
 public class Lecture {

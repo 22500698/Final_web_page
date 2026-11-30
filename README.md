@@ -16,7 +16,12 @@ npm install
 npm run dev
 ```
 
-`src/api.js`의 `USE_MOCK`이 `true`면 Mock 데이터로 동작합니다. 백엔드와 연결할 때는 `false`로 바꾸고 `.env`에 `VITE_API_URL`을 넣습니다.
+기본은 Mock 데이터로 동작합니다. 백엔드와 연결할 때는 `.env.local`에 아래 두 줄을 넣습니다.
+
+```
+VITE_USE_MOCK=false
+VITE_API_URL=http://localhost:8080
+```
 
 ### 백엔드
 

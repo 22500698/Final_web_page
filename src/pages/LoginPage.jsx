@@ -1,16 +1,10 @@
-import { API_URL, USE_MOCK } from "../api";
+import { USE_MOCK } from "../api";
 import { mockLogin, mockReset } from "../mock";
 
 function LoginPage() {
-  const loginUrl = API_URL + "/oauth2/authorization/google";
-
   const handleLogin = (role) => {
-    if (USE_MOCK) {
-      mockLogin(role);
-      window.location.href = "/";
-      return;
-    }
-    window.location.href = loginUrl;
+    mockLogin(role);
+    window.location.href = "/";
   };
 
   const handleReset = () => {

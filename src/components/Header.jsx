@@ -1,17 +1,12 @@
 import { NavLink } from "react-router-dom";
-import { API_URL, USE_MOCK } from "../api";
 import { mockLogout } from "../mock";
 
 function Header({ user }) {
   const isStudent = user.role === "STUDENT";
 
   const handleLogout = () => {
-    if (USE_MOCK) {
-      mockLogout();
-      window.location.href = "/";
-      return;
-    }
-    window.location.href = API_URL + "/logout";
+    mockLogout();
+    window.location.href = "/";
   };
 
   return (

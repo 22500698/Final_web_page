@@ -8,6 +8,3 @@
 - `/` (루트): React + Vite 프론트엔드
 - `backend/`: Spring Boot 3.5 + Spring Data JPA + MariaDB 백엔드
 
-## 실행 방법
-
-### 프론트엔드

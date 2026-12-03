@@ -1,7 +1,30 @@
-import { USE_MOCK } from "../api";
+import { useEffect, useRef } from "react";
+import axios from "axios";
+import { USE_MOCK, API_URL } from "../api";
 import { mockLogin, mockReset } from "../mock";
 
 function LoginPage() {
+  const googleBtn = useRef(null);
+
+  useEffect(() => {
+    if (USE_MOCK || !window.google) {
+      return;
+    }
+    window.google.accounts.id.initialize({
+      client_id: import.meta.env.VITE_GOOGLE_CLIENT_ID,
+      callback: (res) => {
+        axios
+          .post(API_URL + "/api/user/google", { credential: res.credential })
+          .then((r) => {
+            mockLogin("STUDENT", r.data.id);
+            window.location.href = "/";
+          })
+          .catch((e) => alert(e.response?.data?.message || "구글 로그인에 실패했습니다."));
+      },
+    });
+    window.google.accounts.id.renderButton(googleBtn.current, { theme: "outline", size: "large" });
+  }, []);
+
   const handleLogin = (role) => {
     mockLogin(role);
     window.location.href = "/";
@@ -21,15 +44,19 @@ function LoginPage() {
         <div className="login-card">
           <h2>학생 로그인</h2>
           <p>과목 검색, 수강신청, 내 장바구니</p>
-          <button className="btn btn-primary" onClick={() => handleLogin("STUDENT")}>
-            Google로 로그인
-          </button>
+          {USE_MOCK ? (
+            <button className="btn btn-primary" onClick={() => handleLogin("STUDENT")}>
+              Google로 로그인
+            </button>
+          ) : (
+            <div ref={googleBtn} />
+          )}
         </div>
         <div className="login-card">
           <h2>교수 로그인</h2>
           <p>과목 등록, 교수용 시간표</p>
           <button className="btn btn-primary" onClick={() => handleLogin("PROFESSOR")}>
-            Google로 로그인
+            데모 로그인
           </button>
         </div>
       </div>
